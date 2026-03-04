@@ -18,13 +18,13 @@ type Issue struct {
 	Labels    []Label    `json:"labels"`
 }
 
-func fetchClosedIssues(owner, repo, token string) ([]Issue, error) {
+func fetchAllIssues(owner, repo, token string) ([]Issue, error) {
 	var all []Issue
 	client := &http.Client{Timeout: 30 * time.Second}
 
 	for page := 1; ; page++ {
 		url := fmt.Sprintf(
-			"https://api.github.com/repos/%s/%s/issues?state=closed&per_page=100&page=%d",
+			"https://api.github.com/repos/%s/%s/issues?state=all&per_page=100&page=%d",
 			owner, repo, page,
 		)
 		req, err := http.NewRequest("GET", url, nil)

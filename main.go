@@ -92,7 +92,7 @@ func main() {
 	}
 
 	token := resolveToken()
-	issues, err := fetchClosedIssues(owner, repo, token)
+	issues, err := fetchAllIssues(owner, repo, token)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
 		os.Exit(1)

@@ -5,13 +5,21 @@ import (
 	"time"
 )
 
-func calcStreaks(dates map[string]bool) (current, longest int) {
-	if len(dates) == 0 {
+func calcStreaks(dates map[string]DayStatus) (current, longest int) {
+	// Only count complete days for streaks.
+	completeDates := make(map[string]bool)
+	for d, s := range dates {
+		if s == StatusComplete {
+			completeDates[d] = true
+		}
+	}
+
+	if len(completeDates) == 0 {
 		return 0, 0
 	}
 
-	sorted := make([]string, 0, len(dates))
-	for d := range dates {
+	sorted := make([]string, 0, len(completeDates))
+	for d := range completeDates {
 		sorted = append(sorted, d)
 	}
 	sort.Strings(sorted)
@@ -19,9 +27,9 @@ func calcStreaks(dates map[string]bool) (current, longest int) {
 	today := time.Now().Format("2006-01-02")
 
 	check := today
-	if !dates[check] {
+	if !completeDates[check] {
 		yesterday := time.Now().AddDate(0, 0, -1).Format("2006-01-02")
-		if dates[yesterday] {
+		if completeDates[yesterday] {
 			check = yesterday
 		} else {
 			check = ""
@@ -29,7 +37,7 @@ func calcStreaks(dates map[string]bool) (current, longest int) {
 	}
 	if check != "" {
 		d, _ := time.Parse("2006-01-02", check)
-		for dates[d.Format("2006-01-02")] {
+		for completeDates[d.Format("2006-01-02")] {
 			current++
 			d = d.AddDate(0, 0, -1)
 		}

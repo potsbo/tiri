@@ -28,7 +28,7 @@ func termWidth() int {
 	return w
 }
 
-func printContribGraph(title string, dates map[string]bool) {
+func printContribGraph(title string, dates map[string]DayStatus) {
 	fmt.Printf("\033[1m%s\033[0m\n", title)
 	now := time.Now()
 	today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.Local)
@@ -58,8 +58,8 @@ func printContribGraph(title string, dates map[string]bool) {
 		for i := 0; i < 7; i++ {
 			if d.After(endDay) {
 				w[i] = -1
-			} else if dates[d.Format("2006-01-02")] {
-				w[i] = 1
+			} else if status, ok := dates[d.Format("2006-01-02")]; ok {
+				w[i] = int(status)
 			}
 			d = d.AddDate(0, 0, 1)
 		}
@@ -98,8 +98,10 @@ func printContribGraph(title string, dates map[string]bool) {
 		fmt.Printf(" %s ", dayLabels[row])
 		for _, w := range weeks {
 			bg := "236"
-			if w[row] == 1 {
+			if w[row] == int(StatusComplete) {
 				bg = "34"
+			} else if w[row] == int(StatusPartial) {
+				bg = "178"
 			}
 			if w[row] == -1 {
 				// no output for future/out-of-range cells

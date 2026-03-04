@@ -23,7 +23,11 @@ func runList(groups map[string]*LabelGroup, labels []string) {
 			key := d.Format("2006-01-02")
 			weekday := d.Format("Mon")
 			if titles := g.Titles[key]; len(titles) > 0 {
-				fmt.Printf("  %s %s  \033[32m✔\033[0m  %s\n", key, weekday, strings.Join(titles, ", "))
+				if g.Dates[key] == StatusComplete {
+					fmt.Printf("  %s %s  \033[32m✔\033[0m  %s\n", key, weekday, strings.Join(titles, ", "))
+				} else {
+					fmt.Printf("  %s %s  \033[33m△\033[0m  %s\n", key, weekday, strings.Join(titles, ", "))
+				}
 			} else {
 				fmt.Printf("  %s %s  \033[90m·\033[0m\n", key, weekday)
 			}
